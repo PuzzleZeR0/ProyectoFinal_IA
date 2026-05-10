@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Listado de Estudiantes</h2>
+<table class="table table-striped mt-3">
+    <thead>
+        <tr>
+            <th>Matrícula</th>
+            <th>Nombre</th>
+            <th>Carrera</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for estudiante in estudiantes %}
+        <tr>
+            <td>{{ estudiante.matricula }}</td>
+            <td>{{ estudiante.usuario.get_full_name }}</td>
+            <td>{{ estudiante.carrera }}</td>
+            <td class="d-flex gap-2">
+                <a href="{% url 'historial_estudiante' estudiante.matricula %}" class="btn btn-primary btn-sm">Ver Historial</a>
+                {% if user.is_superuser %}
+                <form action="{% url 'eliminar_estudiante' estudiante.matricula %}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este estudiante? Esto borrará también al usuario y todos sus registros.');">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

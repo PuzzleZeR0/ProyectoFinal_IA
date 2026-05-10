@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>{% if editando %}Editar{% else %}Añadir{% endif %} Registro Académico</h2>
+<form method="post" class="mt-3">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-success">Guardar Registro</button>
+</form>
+{% endblock %}

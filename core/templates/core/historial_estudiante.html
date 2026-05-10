@@ -1,0 +1,43 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Historial: {{ estudiante.usuario.get_full_name }} ({{ estudiante.matricula }})</h2>
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Periodo</th>
+            <th>Promedio</th>
+            <th>Inasistencias (%)</th>
+            <th>Alerta</th>
+            {% if user.is_staff %}
+            <th>Acciones</th>
+            {% endif %}
+        </tr>
+    </thead>
+    <tbody>
+        {% for registro in registros %}
+        <tr class="
+            {% if registro.alerta_actual == 'ROJA' %}table-danger
+            {% elif registro.alerta_actual == 'AMARILLA' %}table-warning
+            {% else %}table-success{% endif %}">
+            <td>{{ registro.periodo }}</td>
+            <td>{{ registro.promedio_parcial }}</td>
+            <td>{{ registro.porcentaje_inasistencias }}%</td>
+            <td>{{ registro.alerta_actual }}</td>
+            {% if user.is_staff %}
+            <td>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'editar_academico' registro.id %}" class="btn btn-sm btn-primary">Editar</a>
+                    {% if user.is_superuser %}
+                    <form action="{% url 'eliminar_academico' registro.id %}" method="post" onsubmit="return confirm('¿Estás seguro de eliminar este registro académico?');">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+                    </form>
+                    {% endif %}
+                </div>
+            </td>
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
