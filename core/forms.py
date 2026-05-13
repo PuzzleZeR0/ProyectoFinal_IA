@@ -28,6 +28,17 @@ class EstudianteForm(forms.ModelForm):
         return estudiante
 
 class RegistroAcademicoForm(forms.ModelForm):
+    PERIODOS_CHOICES = [
+        ('2024-1', '2024-1 (Ene-Jun)'),
+        ('2024-2', '2024-2 (Ago-Dic)'),
+        ('2025-1', '2025-1 (Ene-Jun)'),
+        ('2025-2', '2025-2 (Ago-Dic)'),
+        ('2026-1', '2026-1 (Ene-Jun)'),
+        ('2026-2', '2026-2 (Ago-Dic)'),
+    ]
+    
+    periodo = forms.ChoiceField(choices=PERIODOS_CHOICES, label="Periodo")
+
     class Meta:
         model = RegistroAcademico
         fields = ['estudiante', 'periodo', 'promedio_parcial', 'porcentaje_inasistencias']

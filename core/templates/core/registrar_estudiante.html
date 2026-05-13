@@ -1,9 +1,18 @@
 {% extends 'core/base.html' %}
 {% block content %}
-<h2>Registrar Estudiante</h2>
-<form method="post" class="mt-3">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="btn btn-success">Guardar</button>
-</form>
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="glass-panel mt-4">
+            <h3 class="mb-4 fw-bold">Registrar Nuevo Estudiante</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="d-flex justify-content-end mt-4">
+                    <a href="{% url 'dashboard_redirect' %}" class="btn btn-outline-light me-2">Cancelar</a>
+                    <button type="submit" class="btn btn-primary px-4">Guardar Registro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 {% endblock %}

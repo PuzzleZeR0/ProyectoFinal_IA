@@ -1,9 +1,18 @@
 {% extends 'core/base.html' %}
 {% block content %}
-<h2>{% if editando %}Editar{% else %}Añadir{% endif %} Registro Académico</h2>
-<form method="post" class="mt-3">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="btn btn-success">Guardar Registro</button>
-</form>
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="glass-panel mt-4">
+            <h3 class="mb-4 fw-bold">{% if editando %}Editar{% else %}Añadir{% endif %} Registro Académico</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <div class="d-flex justify-content-end mt-4">
+                    <a href="javascript:history.back()" class="btn btn-outline-light me-2">Cancelar</a>
+                    <button type="submit" class="btn btn-primary px-4">Guardar Registro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 {% endblock %}

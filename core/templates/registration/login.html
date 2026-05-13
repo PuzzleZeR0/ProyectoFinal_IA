@@ -3,55 +3,38 @@
 {% block title %}Iniciar Sesión{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-6">
-        <div class="card mt-5">
-            <div class="card-header bg-primary text-white">
-                <h3 class="card-title mb-0">Iniciar Sesión</h3>
+<div class="row justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="col-11 col-sm-8 col-md-6 col-lg-5">
+        <div class="glass-panel">
+            <div class="text-center mb-4">
+                <h3 class="fw-bold" style="color: var(--text-main);">Iniciar Sesión</h3>
+                <p class="text-light">Accede al panel de Alerta Escolar</p>
             </div>
-            <div class="card-body">
-                {% if form.errors %}
-                <div class="alert alert-danger">
-                    Usuario o contraseña incorrectos. Por favor, intente de nuevo.
-                </div>
-                {% endif %}
+            
+            {% if form.errors %}
+            <div class="alert alert-danger" style="background-color: rgba(239, 68, 68, 0.2); border: 1px solid var(--danger); color: #f87171;">
+                Usuario o contraseña incorrectos. Por favor, intente de nuevo.
+            </div>
+            {% endif %}
 
-                <form method="post" action="{% url 'login' %}">
-                    {% csrf_token %}
-                    <div class="mb-3">
-                        <label for="id_username" class="form-label">Usuario o Correo electrónico</label>
-                        {{ form.username }}
-                    </div>
-                    <div class="mb-3">
-                        <label for="id_password" class="form-label">Contraseña</label>
-                        {{ form.password }}
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100 mb-3">Entrar</button>
-                    <div class="text-center">
-                        <p class="mb-1"><a href="{% url 'password_reset' %}">¿Olvidaste tu contraseña?</a></p>
-                        <p>¿No tienes cuenta? <a href="{% url 'registro_publico' %}">Regístrate como estudiante</a></p>
-                    </div>
-                    <input type="hidden" name="next" value="{{ next }}" />
-                </form>
-            </div>
+            <form method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_username" class="form-label">Usuario o Correo electrónico</label>
+                    {{ form.username }}
+                </div>
+                <div class="mb-4">
+                    <label for="id_password" class="form-label">Contraseña</label>
+                    {{ form.password }}
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mb-4 py-2 fw-bold">Entrar</button>
+                <div class="text-center text-light small">
+                    <p class="mb-2"><a href="{% url 'password_reset' %}" class="text-decoration-none" style="color: var(--accent-primary);">¿Olvidaste tu contraseña?</a></p>
+                    <p class="mb-0">¿No tienes cuenta? <a href="{% url 'registro_publico' %}" class="text-decoration-none" style="color: var(--accent-primary);">Regístrate como estudiante</a></p>
+                </div>
+                <input type="hidden" name="next" value="{{ next }}" />
+            </form>
         </div>
     </div>
 </div>
-
-<style>
-    /* Aseguramos que los inputs tomen el estilo de bootstrap (o el estilo por defecto si no lo tienen) */
-    #id_username, #id_password {
-        display: block;
-        width: 100%;
-        padding: .375rem .75rem;
-        font-size: 1rem;
-        font-weight: 400;
-        line-height: 1.5;
-        color: #212529;
-        background-color: #fff;
-        background-clip: padding-box;
-        border: 1px solid #ced4da;
-        border-radius: .375rem;
-    }
-</style>
 {% endblock %}
