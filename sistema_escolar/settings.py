@@ -48,7 +48,7 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = 'ivan.roblero85@unach.mx'
 # NUNCA subas tu contrasena real a un repo publico. 
 # Si clonas este proyecto, debes crear un archivo .env o exportar la variable.
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', 'sxjp rcgo rjpd kqiq')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', 'tu_contraseña_aqui')
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
